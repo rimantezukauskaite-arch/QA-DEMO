@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Simple Demo Game</title>
+</head>
+<body>
+    <div class="game-card">
+        <h1>Click the Circle</h1>
+        <p>Click the target as many times as you can.</p>
+
+        <div class="score-board">
+            <span>Score: <strong id="score">0</strong></span>
+            <button id="resetBtn">Reset</button>
+        </div>
+
+        <div id="gameArea">
+            <button id="targetBtn" aria-label="Target button">Click me</button>
+        </div>
+    </div>
+
+    <script>
+        const targetBtn = document.getElementById('targetBtn');
+        const scoreEl = document.getElementById('score');
+        const resetBtn = document.getElementById('resetBtn');
+        const gameArea = document.getElementById('gameArea');
+
+        let score = 0;
+
+        function moveTarget() {
+            const maxX = gameArea.clientWidth - targetBtn.offsetWidth;
+            const maxY = gameArea.clientHeight - targetBtn.offsetHeight;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            targetBtn.style.left = `${x}px`;
+            targetBtn.style.top = `${y}px`;
+        }
+
+        targetBtn.addEventListener('click', () => {
+            score += 1;
+            scoreEl.textContent = score;
+            moveTarget();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            score = 0;
+            scoreEl.textContent = score;
+            moveTarget();
+        });
+
+        window.addEventListener('resize', moveTarget);
+        moveTarget();
+    </script>
+</body>
+</html>
